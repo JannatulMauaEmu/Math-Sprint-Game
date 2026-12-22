@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: dodgerblue;
+  --select-color: dodgerblue;
+  --success: rgb(15, 158, 2);
+  --danger: rgb(214, 23, 23);
+}
+
+body {
+  margin: 0;
+  font-family: 'Oxanium', sans-serif;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #e8e8e8;
+}
+
+.game-container {
+  border: 1px solid black;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+  width: 530px;
+  height: 750px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  user-select: none;
+  margin-top: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.header {
+  background: var(--primary-color);
+  color: white;
+  font-size: 20px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  margin: 5px auto 10px;
+  height: 600px;
+}
+
+.selection-container {
+  position: relative;
+  top: 50px;
+}
+
+.radio-container {
+  width: 90%;
+  height: 75px;
+  margin: 25px auto;
+  cursor: pointer;
+  border: 2px solid black;
+  border-radius: 5px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+label {
+  position: absolute;
+  left: 20px;
+  font-size: 28px;
+  width: 100%;
+  cursor: pointer;
+}
+.best-score {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.best-score span:last-child {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+input[type='radio'] {
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 75px;
+  position: relative;
+  z-index: 2;
+}
+
+.selection-footer {
+  position: relative;
+  top: 90px;
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  cursor: pointer;
+  height: 50px;
+  border-radius: 5px;
+  font-size: 25px;
+  font-family: 'Oxanium', sans-serif;
+  color: white;
+  border: none;
+  outline: none;
+}
+
+button:hover {
+  filter: brightness(110%);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.start,
+.play-again {
+  width: 90%;
+  background: var(--primary-color);
+}
+
+.selected-label {
+  background: var(--select-color);
+  color: white;
+}
+
+/* Countdown */
+.countdown {
+  margin-top: 40%;
+  font-size: 100px;
+  text-align: center;
+}
+
+/* Game Page */
+.height-240 {
+  height: 240px;
+  width: 100%;
+}
+
+.height-500 {
+  height: 500px;
+  width: 100%;
+}
+
+.item-container {
+  height: 552px;
+  overflow-y: scroll;
+  position: relative;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.item-container::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 80px;
+  margin: 0 50px;
+  user-select: none;
+}
+
+.finished > h1 {
+  opacity: 0.5;
+}
+
+.selected-item {
+  background: var(--select-color);
+  position: fixed;
+  top: 443px;
+  z-index: -1;
+  width: 528px;
+  height: 80px;
+}
+
+.item-footer,
+.score-footer {
+  width: 100%;
+  height: 90px;
+  background: rgba(0, 0, 0, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+}
+
+.wrong,
+.right {
+  width: 40%;
+  margin: 0 10px;
+}
+
+.wrong {
+  background: var(--danger);
+}
+
+.right {
+  background: var(--success);
+}
+
+/* Score Page */
+.score-container {
+  height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  font-size: 45px;
+}
+
+.final-time {
+  font-size: 90px;
+  margin: 0;
+  color: var(--success);
+}
+
+.base-time {
+  margin-top: 80px;
+  margin-bottom: 0;
+}
+
+.penalty-time {
+  color: var(--danger);
+}
